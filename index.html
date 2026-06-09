@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="فيت تراكر"/>
+<title>فيت تراكر</title>
+<style>
+ *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+ body{background:#0b0b17;color:#fff;font-family:'Noto Sans Arabic','Segoe UI',sans-serif;direction:rtl;min-height:100vh;max-width:480px;margin:0 auto}
+ input{font-family:inherit}button{font-family:inherit}
+ ::-webkit-scrollbar{display:none}
+ .tab-content{padding:14px 14px 0;padding-bottom:90px}
+ .header{padding:18px 16px 12px;background:linear-gradient(135deg,#10102a,#0a1428);border-bottom:1px solid #1a1a2e;position:sticky;top:0;z-index:50}
+ .header-inner{display:flex;align-items:center;gap:10}
+ .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff8c00,#ff4500);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+ .card{background:#111120;border:1px solid #1a1a2e;border-radius:16px;padding:14px;margin-bottom:12px}
+ .card-title{display:flex;align-items:center;gap:7px;margin-bottom:12px;font-weight:600;font-size:13px}
+ .field label{font-size:11px;color:#666;display:block;margin-bottom:5px}
+ .field input{width:100%;background:#13132a;border:1.5px solid #1e1e30;border-radius:8px;padding:8px 10px;color:#fff;font-size:13px;outline:none}
+ .field input[type=number]{direction:ltr}
+ .btn-primary{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:10px 14px;background:linear-gradient(135deg,#ff8c00,#ff4500);border:none;border-radius:10px;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+ .btn-ghost{display:flex;align-items:center;justify-content:center;flex:1;padding:10px 14px;background:transparent;border:1.5px solid #1e1e30;border-radius:10px;color:#666;font-size:13px;cursor:pointer}
+ .btn-row{display:flex;gap:8px}
+ .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .stat-box{background:#13132a;border-radius:12px;padding:11px 8px;text-align:center}
+ .stat-box .val{font-size:19px;font-weight:700}
+ .stat-box .unit{font-size:9px;color:#555;margin-top:2px}
+ .stat-box .lbl{font-size:10px;color:#444;margin-top:1px}
+ .macro-bar{margin-bottom:10px}
+ .macro-bar .mb-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;color:#aaa}
+ .macro-bar .mb-row span:last-child{color:#fff}
+ .macro-track{background:#1e1e30;border-radius:99px;height:7px;overflow:hidden}
+ .macro-fill{border-radius:99px;height:100%;transition:width 0.5s}
+ .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0e0e1e;border-top:1px solid #1a1a2e;display:flex;z-index:100}
+ .nav-btn{flex:1;padding:11px 0 9px;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:#333;font-size:10px;transition:color 0.2s}
+ .nav-btn.active{color:#ff8c00}
+ .timeline{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+ .tl-slot{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 10px;border-radius:12px;border:1.5px solid #1a1a2e;background:#13132a;min-width:54px}
+ .tl-slot.current{border-color:#ff8c00;background:rgba(255,140,0,0.1)}
+ .tl-slot.current.off{border-color:#64c8ff;background:rgba(100,200,255,0.1)}
+ .tl-slot .tl-label{font-size:9px;color:#444;text-align:center}
+ .tl-slot.current .tl-label{color:#ff8c00;font-weight:700}
+ .tl-slot.current.off .tl-label{color:#64c8ff;font-weight:700}
+ .tl-dot{width:5px;height:5px;border-radius:50%;background:#ff8c00}
+ .tl-dot.off{background:#64c8ff}
+ .today-banner{border-radius:18px;padding:18px 16px;position:relative;overflow:hidden;margin-bottom:0}
+ .today-banner.workout{background:linear-gradient(135deg,#1f0d00,#2a1400);border:1.5px solid #3a2000}
+ .today-banner.off-day{background:linear-gradient(135deg,#0d1f33,#0a1a2a);border:1.5px solid #1a3a5c}
+ .glow{position:absolute;top:-30px;left:-30px;width:120px;height:120px;border-radius:50%;filter:blur(30px)}
+ .food-item{background:#13132a;border-radius:10px;padding:9px 11px;display:flex;align-items:center;margin-bottom:7px}
+ .ex-item{background:#13132a;border-radius:10px;padding:9px 11px;display:flex;align-items:center;margin-bottom:7px}
+ .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:flex-end;z-index:200;justify-content:center}
+ .modal-box{background:#111120;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:480px}
+ .day-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+ .day-tab{padding:7px 12px;border-radius:20px;border:1.5px solid #1e1e30;background:transparent;color:#555;cursor:pointer;font-size:11px;white-space:nowrap;position:relative}
+ .day-tab.active{border-color:#ff8c00;background:rgba(255,140,0,0.12);color:#ff8c00}
+ .day-tab.today-dot::after{content:'';position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-radius:50%;background:#ff8c00}
+ .toggle-row{display:flex;gap:6px}
+ .toggle-btn{flex:1;padding:7px 0;border-radius:8px;border:1.5px solid #1e1e30;background:transparent;color:#555;cursor:pointer;font-size:12px}
+ .toggle-btn.active{border-color:#ff8c00;background:rgba(255,140,0,0.1);color:#ff8c00}
+ .info-box{padding:10px 12px;background:rgba(255,140,0,0.06);border-radius:10px;font-size:12px;color:#777;line-height:1.9}
+ svg path{vector-effect:non-scaling-stroke}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<script type="text/babel">
+const{useState,useEffect}=React;
+function calcBMR(w,h,a,g){return g==='male'?10*w+6.25*h-5*a+5:10*w+6.25*h-5*a-161}
+function calcTDEE(b){return Math.round(b*1.2)}
+function calcMacros(c){return{protein:Math.round(c*0.3/4),fat:Math.round(c*0.25/9),carbs:Math.round(c*0.45/4)}}
+function posToSlot(pos,n){if(!n)return{type:'off'};const pairs=Math.ceil(n/2),cycleLen=n+pairs,p=pos%cycleLen;let c=0;for(let pair=0;pair<pairs;pair++){if(p===c)return{type:'workout',dayIdx:pair*2};c++;if(pair*2+1<n){if(p===c)return{type:'workout',dayIdx:pair*2+1};c++;}if(p===c)return{type:'off'};c++;}return{type:'off'};}
+function buildPreview(days,pos,count=8){return Array.from({length:count},(_,i)=>({...posToSlot(pos+i,days.length),isCurrent:i===0}));}
+const ICONS={fire:"M12 2c0 0-5 4-5 9a5 5 0 0010 0c0-5-5-9-5-9zm0 12a2 2 0 01-2-2c0-2 2-4 2-4s2 2 2 4a2 2 0 01-2 2z",person:"M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z",food:"M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-4v4M10 4v4M14 4v4",dumbbell:"M6 4v16M18 4v16M6 12h12M3 8h3m12 0h3M3 16h3m12 0h3",plus:"M12 5v14M5 12h14",trash:"M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6",chart:"M3 3v18h18M7 16l4-4 4 4 4-8",repeat:"M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3",target:"M12 22a10 10 0 100-20 10 10 0 000 20zm0-6a4 4 0 100-8 4 4 0 000 8zm0-2a2 2 0 100-4 2 2 0 000 4z",lightning:"M13 2L3 14h9l-1 8 10-12h-9l1-8z",check:"M20 6L9 17l-5-5",arrow:"M5 12h14M12 5l7 7-7 7"};
+const Ic=({d,s=18,c="currentColor"})=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
+const LS={get:(k,def)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch{return def}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},getN:(k)=>{try{return+localStorage.getItem(k)||0}catch{return 0}}};
+const DEF_PROFILE={weight:'',height:'',age:'',gender:'male'};
+const DEF_DAYS=[{id:1,label:'اليوم الأول',exercises:[]},{id:2,label:'اليوم الثاني',exercises:[]},{id:3,label:'اليوم الثالث',exercises:[]},{id:4,label:'اليوم الرابع',exercises:[]}];
+function Card({title,icon,children}){return <div className="card">{title&&<div className="card-title">{icon&&<Ic d={icon} s={15} c="#ff8c00"/>}<span>{title}</span></div>}{children}</div>;}
+function Field({label,value,onChange,placeholder,type='text'}){return <div className="field"><label>{label}</label><input type={type} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder}/></div>;}
+function StatBox({label,value,unit,color='#fff'}){return <div className="stat-box"><div className="val" style={{color}}>{value}</div><div className="unit">{unit}</div><div className="lbl">{label}</div></div>;}
+function MacroBar({label,value,max,color}){const pct=Math.min(100,max>0?value/max*100:0);return <div className="macro-bar"><div className="mb-row"><span>{label}</span><span>{value}g <span style={{color:'#555'}}>/ {max}g</span></span></div><div className="macro-track"><div className="macro-fill" style={{width:pct+'%',background:color}}/></div></div>;}
+function CalorieRing({consumed,burned,tdee}){const target=tdee+burned,remaining=target-consumed,over=remaining<0,pct=Math.min(1,target>0?consumed/target:0),r=54,cx=68,cy=68,circ=2*Math.PI*r;return <div style={{display:'flex',gap:14,alignItems:'center'}}><svg width={136} height={136} style={{flexShrink:0,filter:'drop-shadow(0 0 14px rgba(255,140,0,0.28))'}}><circle cx={cx} cy={cy} r={r} fill="none" stroke="#1e1e30" strokeWidth={11}/><circle cx={cx} cy={cy} r={r} fill="none" stroke={over?'#ff4444':'#ff8c00'} strokeWidth={11} strokeDasharray={`${circ*pct} ${circ}`} strokeDashoffset={circ*0.25} strokeLinecap="round" style={{transition:'stroke-dasharray 0.5s'}}/><text x={cx} y={cy-12} textAnchor="middle" fill="#fff" fontSize="20" fontWeight="bold" fontFamily="inherit">{consumed}</text><text x={cx} y={cy+6} textAnchor="middle" fill="#555" fontSize="10" fontFamily="inherit">أكلت</text><text x={cx} y={cy+22} textAnchor="middle" fill={over?'#ff4444':'#ff8c00'} fontSize="11" fontWeight="600" fontFamily="inherit">{over?`+${Math.abs(remaining)} زيادة`:`${remaining} باقي`}</text></svg><div style={{flex:1,display:'flex',flexDirection:'column',gap:9}}>{[{i:'🎯',l:'هدف اليوم',v:target,c:'#ff8c00'},{i:'🍽️',l:'أكلته',v:consumed,c:'#fff'},{i:'🔥',l:'حرقته',v:burned,c:'#4ecdc4'}].map(x=><div key={x.l} style={{display:'flex',justifyContent:'space-between',fontSize:12}}><span style={{color:'#666'}}>{x.i} {x.l}</span><span style={{fontWeight:600,color:x.c}}>{x.v} <span style={{fontSize:10,color:'#444'}}>سعرة</span></span></div>)}<div style={{borderTop:'1px solid #1e1e30',paddingTop:8,display:'flex',justifyContent:'space-between',fontSize:12}}><span style={{color:'#666'}}>⚡ صافي</span><span style={{fontWeight:700,color:consumed-burned>target?'#ff4444':'#a29bfe'}}>{consumed-burned} <span style={{fontSize:10,color:'#444'}}>سعرة</span></span></div></div></div>;}
+function TodayBanner({slot,days,onAdvance}){const isOff=slot.type==='off',dayData=!isOff&&days[slot.dayIdx];return <div className={`today-banner ${isOff?'off-day':'workout'}`}><div className="glow" style={{background:isOff?'rgba(100,200,255,0.07)':'rgba(255,140,0,0.1)'}}/><div style={{position:'relative'}}><div style={{fontSize:11,color:'#555',marginBottom:4}}>اليوم الحين</div><div style={{display:'flex',alignItems:'center',gap:10,marginBottom:12}}><span style={{fontSize:32}}>{isOff?'😴':'💪'}</span><div><div style={{fontSize:20,fontWeight:700,color:isOff?'#64c8ff':'#ff8c00'}}>{isOff?'يوم راحة':(dayData?dayData.label:'تمرين')}</div>{!isOff&&dayData&&<div style={{fontSize:12,color:'#888',marginTop:2}}>{dayData.exercises.length>0?dayData.exercises.slice(0,3).map(e=>e.name).join('، ')+(dayData.exercises.length>3?'...':''):'لا تمارين مسجلة بعد'}</div>}</div></div><button onClick={onAdvance} style={{display:'flex',alignItems:'center',justifyContent:'center',gap:7,width:'100%',padding:'11px',background:isOff?'rgba(100,200,255,0.12)':'rgba(255,140,0,0.15)',border:`1.5px solid ${isOff?'rgba(100,200,255,0.3)':'rgba(255,140,0,0.35)'}`,borderRadius:12,color:isOff?'#64c8ff':'#ff8c00',fontSize:13,fontWeight:600,cursor:'pointer'}}><Ic d={ICONS.check} s={15} c={isOff?'#64c8ff':'#ff8c00'}/>{isOff?'خلصت الراحة — التالي':'خلصت التمرين — التالي'}<Ic d={ICONS.arrow} s={14} c={isOff?'#64c8ff':'#ff8c00'}/></button></div></div>;}
+function Timeline({days,pos}){const preview=buildPreview(days,pos,8);return <div className="timeline">{preview.map((slot,i)=>{const isOff=slot.type==='off',d=!isOff&&days[slot.dayIdx];return <div key={i} className={`tl-slot${slot.isCurrent?' current':''}${isOff?' off':''}`}><span style={{fontSize:16}}>{isOff?'😴':'💪'}</span><span className="tl-label">{isOff?'أوف':(d?d.label.replace('اليوم ','يوم '):'تمرين')}</span>{slot.isCurrent&&<span className={`tl-dot${isOff?' off':''}`}/>}</div>;})}</div>;}
+function HomeTab({profileComplete,slot,days,tdee,burned,consumed,protein,fat,carbs,macros,cyclePos,setCyclePos,advanceDay}){const[confirm,setConfirm]=useState(false);if(!profileComplete)return <div style={{textAlign:'center',padding:'50px 20px',color:'#555'}}><div style={{fontSize:44,marginBottom:12}}>👋</div><div style={{fontSize:16,marginBottom:6,color:'#888'}}>أهلاً! ابدأ بإدخال بياناتك</div><div style={{fontSize:13}}>اذهب لتبويب ملفي</div></div>;return <div><TodayBanner slot={slot} days={days} onAdvance={()=>setConfirm(true)}/><div style={{height:12}}/><Card title="الجدول القادم" icon={ICONS.repeat}><Timeline days={days} pos={cyclePos}/></Card><Card title="سعرات اليوم" icon={ICONS.fire}><CalorieRing consumed={consumed} burned={burned} tdee={tdee}/></Card><Card title="الماكروز" icon={ICONS.chart}><MacroBar label="🥩 بروتين" value={protein} max={macros.protein} color="#4ecdc4"/><MacroBar label="🧈 دهون" value={fat} max={macros.fat} color="#ffe66d"/><MacroBar label="🍞 كارب" value={carbs} max={macros.carbs} color="#a29bfe"/></Card><button className="btn-ghost" style={{width:'100%',fontSize:12,color:'#444',borderColor:'#1a1a2e'}} onClick={()=>setCyclePos(p=>Math.max(0,p-1))}>↩ رجوع ليوم قبل</button>{confirm&&<div className="modal-overlay"><div className="modal-box"><div style={{fontSize:16,fontWeight:700,marginBottom:8}}>{slot.type==='off'?'😴 خلصت يوم الراحة؟':'💪 خلصت التمرين؟'}</div><div style={{fontSize:13,color:'#666',marginBottom:20}}>راح يتقدم للتالي ويصفّر سجل الوجبات والحروق</div><div className="btn-row"><button className="btn-primary" onClick={()=>{advanceDay();setConfirm(false);}}>نعم، التالي</button><button className="btn-ghost" onClick={()=>setConfirm(false)}>إلغاء</button></div></div></div>}</div>;}
+function FoodTab({tdee,macros,foodLog,setFoodLog,burned,setBurned,consumed,protein,fat,carbs}){const[form,setForm]=useState({name:'',calories:'',protein:'',fat:'',carbs:''});const[show,setShow]=useState(false);const[burnIn,setBurnIn]=useState(burned>0?String(burned):'');const target=tdee+burned,dm=calcMacros(target);const upF=(k,v)=>setForm(f=>({...f,[k]:v}));const addFood=()=>{if(!form.name||!form.calories)return;setFoodLog(l=>[...l,{...form,id:Date.now()}]);setForm({name:'',calories:'',protein:'',fat:'',carbs:''});setShow(false);};return <div><Card title="سعرات التمرين" icon={ICONS.lightning}><div style={{fontSize:12,color:'#666',marginBottom:8}}>كم سعرة حرقت اليوم بالتمرين؟</div><div style={{display:'flex',gap:8}}><input type="number" value={burnIn} onChange={e=>setBurnIn(e.target.value)} placeholder="0" style={{flex:1,background:'#13132a',border:'1.5px solid #1e1e30',borderRadius:8,padding:'8px 10px',color:'#fff',fontSize:13,outline:'none',direction:'ltr'}}/><button onClick={()=>setBurned(+burnIn||0)} style={{padding:'8px 16px',background:'linear-gradient(135deg,#4ecdc4,#2ecc71)',border:'none',borderRadius:8,color:'#fff',fontWeight:600,cursor:'pointer',fontSize:12}}>حفظ</button></div>{burned>0&&<div style={{marginTop:8,fontSize:12,color:'#4ecdc4'}}>✅ حرقت {burned} سعرة — هدفك اليوم {target}</div>}</Card><Card title="الماكروز" icon={ICONS.chart}><MacroBar label="🥩 بروتين" value={protein} max={dm.protein} color="#4ecdc4"/><MacroBar label="🧈 دهون" value={fat} max={dm.fat} color="#ffe66d"/><MacroBar label="🍞 كارب" value={carbs} max={dm.carbs} color="#a29bfe"/></Card><Card title="أضف وجبة" icon={ICONS.food}>{show?<div><div className="field" style={{marginBottom:10}}><label>اسم الوجبة</label><input value={form.name} onChange={e=>upF('name',e.target.value)} placeholder="مثال: صدر دجاج"/></div><div className="grid2" style={{marginBottom:10}}><div className="field"><label>سعرات 🔥</label><input type="number" value={form.calories} onChange={e=>upF('calories',e.target.value)} placeholder="300"/></div><div className="field"><label>بروتين (g)</label><input type="number" value={form.protein} onChange={e=>upF('protein',e.target.value)} placeholder="35"/></div><div className="field"><label>دهون (g)</label><input type="number" value={form.fat} onChange={e=>upF('fat',e.target.value)} placeholder="5"/></div><div className="field"><label>كارب (g)</label><input type="number" value={form.carbs} onChange={e=>upF('carbs',e.target.value)} placeholder="0"/></div></div><div className="btn-row"><button className="btn-primary" onClick={addFood}>أضف</button><button className="btn-ghost" onClick={()=>setShow(false)}>إلغاء</button></div></div>:<button className="btn-primary" onClick={()=>setShow(true)}><Ic d={ICONS.plus} s={15} c="#fff"/> أضف وجبة</button>}</Card>{foodLog.length>0&&<Card title={`سجل اليوم — ${foodLog.length} وجبة`}>{foodLog.map(f=><div key={f.id} className="food-item"><div style={{flex:1}}><div style={{fontWeight:600,fontSize:13}}>{f.name}</div><div style={{fontSize:11,color:'#555',marginTop:2}}>🔥{f.calories}{f.protein?` P:${f.protein}g`:''}{f.fat?` F:${f.fat}g`:''}{f.carbs?` C:${f.carbs}g`:''}</div></div><button onClick={()=>setFoodLog(l=>l.filter(x=>x.id!==f.id))} style={{background:'none',border:'none',cursor:'pointer',padding:4}}><Ic d={ICONS.trash} s={14} c="#ff444866"/></button></div>)}<button className="btn-ghost" style={{width:'100%',color:'#ff4444',borderColor:'#ff444420',marginTop:4}} onClick={()=>setFoodLog([])}>مسح اليوم</button></Card>}</div>;}
+function WorkoutTab({days,setDays,slot}){const[active,setActive]=useState(()=>slot.type==='workout'?slot.dayIdx:0);const[newEx,setNewEx]=useState({name:'',sets:'',reps:'',weight:''});const[show,setShow]=useState(false);const cur=days[active]||days[0];const upEx=(k,v)=>setNewEx(e=>({...e,[k]:v}));const addEx=()=>{if(!newEx.name)return;setDays(d=>d.map((day,i)=>i===active?{...day,exercises:[...day.exercises,{...newEx,id:Date.now()}]}:day));setNewEx({name:'',sets:'',reps:'',weight:''});setShow(false);};const delEx=(ei)=>setDays(d=>d.map((day,i)=>i===active?{...day,exercises:day.exercises.filter(e=>e.id!==ei)}:day));const addDay=()=>{setDays(d=>[...d,{id:Date.now(),label:`اليوم ${d.length+1}`,exercises:[]}]);setActive(days.length);};const delDay=(idx)=>{setDays(d=>d.filter((_,i)=>i!==idx));setActive(Math.max(0,active-1));};const isTodayTab=(idx)=>slot.type==='workout'&&slot.dayIdx===idx;return <div><div className="day-tabs">{days.map((d,i)=><button key={d.id} className={`day-tab${active===i?' active':''}${isTodayTab(i)?' today-dot':''}`} onClick={()=>setActive(i)}>{d.label}</button>)}<button className="day-tab" onClick={addDay}>+ يوم</button></div>{isTodayTab(active)&&<div style={{padding:'10px 14px',background:'rgba(255,140,0,0.08)',borderRadius:12,fontSize:12,color:'#ff8c00',border:'1px solid rgba(255,140,0,0.2)',marginBottom:12}}>💪 هذا هو تمرين اليوم الحين!</div>}{cur&&<Card title={cur.label} icon={ICONS.dumbbell}>{cur.exercises.length===0&&<div style={{textAlign:'center',color:'#333',padding:'14px 0',fontSize:13}}>لا تمارين — أضف تمرينك الأول</div>}{cur.exercises.map(ex=><div key={ex.id} className="ex-item"><div style={{flex:1}}><div style={{fontWeight:600,fontSize:13}}>{ex.name}</div><div style={{fontSize:11,color:'#444',marginTop:2}}>{ex.sets?`${ex.sets} ست`:''}{ex.reps?` × ${ex.reps}`:''}{ex.weight?` • ${ex.weight}kg`:''}</div></div><button onClick={()=>delEx(ex.id)} style={{background:'none',border:'none',cursor:'pointer',padding:4}}><Ic d={ICONS.trash} s={14} c="#ff444866"/></button></div>)}{show?<div style={{marginTop:12}}><div className="field" style={{marginBottom:10}}><label>اسم التمرين</label><input value={newEx.name} onChange={e=>upEx('name',e.target.value)} placeholder="مثال: بنش برس"/></div><div className="grid3" style={{marginBottom:10}}><div className="field"><label>سيتات</label><input type="number" value={newEx.sets} onChange={e=>upEx('sets',e.target.value)} placeholder="4"/></div><div className="field"><label>تكرارات</label><input type="number" value={newEx.reps} onChange={e=>upEx('reps',e.target.value)} placeholder="10"/></div><div className="field"><label>وزن kg</label><input type="number" value={newEx.weight} onChange={e=>upEx('weight',e.target.value)} placeholder="60"/></div></div><div className="btn-row"><button className="btn-primary" onClick={addEx}>أضف</button><button className="btn-ghost" onClick={()=>setShow(false)}>إلغاء</button></div></div>:<button className="btn-primary" style={{marginTop:12}} onClick={()=>setShow(true)}><Ic d={ICONS.plus} s={15} c="#fff"/> أضف تمرين</button>}{days.length>1&&<button className="btn-ghost" style={{marginTop:8,width:'100%',color:'#ff444888',borderColor:'#ff444420'}} onClick={()=>delDay(active)}>حذف اليوم</button>}</Card>}</div>;}
+function ProfileTab({profile,setProfile,bmr,tdee,macros,ok}){const up=(k,v)=>setProfile(p=>({...p,[k]:v}));return <div><Card title="بياناتك" icon={ICONS.person}><div className="grid2" style={{marginBottom:10}}><div className="field"><label>الوزن (كغ)</label><input type="number" value={profile.weight} onChange={e=>up('weight',e.target.value)} placeholder="75"/></div><div className="field"><label>الطول (سم)</label><input type="number" value={profile.height} onChange={e=>up('height',e.target.value)} placeholder="175"/></div><div className="field"><label>العمر</label><input type="number" value={profile.age} onChange={e=>up('age',e.target.value)} placeholder="25"/></div><div><label style={{fontSize:11,color:'#666',display:'block',marginBottom:5}}>الجنس</label><div className="toggle-row">{[{v:'male',l:'ذكر'},{v:'female',l:'أنثى'}].map(o=><button key={o.v} className={`toggle-btn${profile.gender===o.v?' active':''}`} onClick={()=>up('gender',o.v)}>{o.l}</button>)}</div></div></div></Card>{ok&&<Card title="سعراتك" icon={ICONS.target}><div className="grid2" style={{marginBottom:12}}><StatBox label="BMR" value={Math.round(bmr)} unit="أساسي"/><StatBox label="TDEE" value={tdee} unit="يومي بدون تمرين" color="#ff8c00"/></div><div className="info-box">🎯 هدفك = TDEE + سعرات التمرين<br/>🏋️ يومين → أوف → يومين → أوف ...</div><div style={{marginTop:12}}><div style={{fontSize:11,color:'#555',marginBottom:8}}>الماكروز اليومية</div><MacroBar label="🥩 بروتين" value={macros.protein} max={macros.protein} color="#4ecdc4"/><MacroBar label="🧈 دهون" value={macros.fat} max={macros.fat} color="#ffe66d"/><MacroBar label="🍞 كارب" value={macros.carbs} max={macros.carbs} color="#a29bfe"/></div></Card>}</div>;}
+const NAV=[{id:'home',label:'اليوم',d:ICONS.target},{id:'food',label:'وجباتي',d:ICONS.food},{id:'workout',label:'تماريني',d:ICONS.dumbbell},{id:'profile',label:'ملفي',d:ICONS.person}];
+function App(){
+ const[tab,setTab]=useState('home');
+ const[profile,setProfile]=useState(()=>LS.get('fp4_profile',DEF_PROFILE));
+ const[foodLog,setFoodLog]=useState(()=>LS.get('fp4_food',[]));
+ const[burned,setBurned]=useState(()=>LS.getN('fp4_burned'));
+ const[days,setDays]=useState(()=>LS.get('fp4_days',DEF_DAYS));
+ const[pos,setPos]=useState(()=>LS.getN('fp4_pos'));
+ useEffect(()=>LS.set('fp4_profile',profile),[profile]);
+ useEffect(()=>LS.set('fp4_food',foodLog),[foodLog]);
+ useEffect(()=>{try{localStorage.setItem('fp4_burned',burned)}catch{}},[burned]);
+ useEffect(()=>LS.set('fp4_days',days),[days]);
+ useEffect(()=>{try{localStorage.setItem('fp4_pos',pos)}catch{}},[pos]);
+ const ok=!!(profile.weight&&profile.height&&profile.age);
+ const bmr=ok?calcBMR(+profile.weight,+profile.height,+profile.age,profile.gender):0;
+ const tdee=ok?calcTDEE(bmr):0;
+ const macros=calcMacros(tdee+burned);
+ const consumed=foodLog.reduce((s,f)=>s+(+f.calories||0),0);
+ const protein=foodLog.reduce((s,f)=>s+(+f.protein||0),0);
+ const fatT=foodLog.reduce((s,f)=>s+(+f.fat||0),0);
+ const carbs=foodLog.reduce((s,f)=>s+(+f.carbs||0),0);
+ const slot=posToSlot(pos,days.length);
+ const advanceDay=()=>{setPos(p=>p+1);setFoodLog([]);setBurned(0);};
+ return <>
+   <div className="header"><div className="header-inner"><div className="logo"><Ic d={ICONS.fire} s={17} c="#fff"/></div><div><div style={{fontWeight:700,fontSize:16}}>فيت تراكر</div><div style={{fontSize:10,color:'#555'}}>تتبع وجباتك وتمارينك</div></div>{ok&&<div style={{marginRight:'auto',textAlign:'left',lineHeight:1.4}}><div style={{fontSize:10,color:'#555'}}>اليوم الحين</div><div style={{fontSize:13,fontWeight:700,color:slot.type==='off'?'#64c8ff':'#ff8c00'}}>{slot.type==='off'?'😴 أوف':`💪 ${days[slot.dayIdx]?.label||''}`}</div></div>}</div></div>
+   <div className="tab-content">
+     {tab==='home'&&<HomeTab profileComplete={ok} slot={slot} days={days} tdee={tdee} burned={burned} consumed={consumed} protein={protein} fat={fatT} carbs={carbs} macros={macros} cyclePos={pos} setCyclePos={setPos} advanceDay={advanceDay}/>}
+     {tab==='food'&&<FoodTab tdee={tdee} macros={macros} foodLog={foodLog} setFoodLog={setFoodLog} burned={burned} setBurned={setBurned} consumed={consumed} protein={protein} fat={fatT} carbs={carbs}/>}
+     {tab==='workout'&&<WorkoutTab days={days} setDays={setDays} slot={slot}/>}
+     {tab==='profile'&&<ProfileTab profile={profile} setProfile={setProfile} bmr={bmr} tdee={tdee} macros={macros} ok={ok}/>}
+   </div>
+   <div className="bottom-nav">{NAV.map(n=><button key={n.id} className={`nav-btn${tab===n.id?' active':''}`} onClick={()=>setTab(n.id)}><Ic d={n.d} s={19} c={tab===n.id?'#ff8c00':'#333'}/><span>{n.label}</span></button>)}</div>
+ </>;
+}
+ReactDOM.createRoot(document.getElementById('app')).render(<App/>);
+</script>
+</body>
+</html>
